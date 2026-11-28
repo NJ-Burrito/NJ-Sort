@@ -8,6 +8,12 @@
 
 <p align="center"><a href="https://nj-burrito.github.io/NJ-Sort/">Website</a> · <a href="https://nj-burrito.github.io/NJ-Sort/ar/" lang="ar" dir="rtl">الموقع بالعربية</a> · <a href="https://github.com/NJ-Burrito/NJ-Sort/releases/latest">Download</a></p>
 
+**Install (PowerShell, one line):**
+
+```powershell
+irm https://github.com/NJ-Burrito/NJ-Sort/releases/latest/download/NJ-Sort.exe -OutFile NJ-Sort.exe; Start-Process .\NJ-Sort.exe
+```
+
 Windows forgets where your desktop icons were. After an update, a crash, a screen change or a tool that restarts File Explorer, they come back in the wrong places. NJ-Sort saves your arrangement and puts it back. It is free and open source (MIT).
 
 - **Save sort now** saves where every icon is as a new sort in the history.
