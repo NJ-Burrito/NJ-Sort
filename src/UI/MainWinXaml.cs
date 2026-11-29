@@ -21,7 +21,7 @@ using D = System.Drawing;
 partial class MainWin {
     const string Xaml = @"
 <Window xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
-        Title='NJ-Sort' Width='1040' SizeToContent='Height' ResizeMode='CanMinimize' WindowStartupLocation='CenterScreen'
+        Title='NJ-Sort' Width='1040' MinWidth='880' MinHeight='480' SizeToContent='Height' ResizeMode='CanResize' WindowStartupLocation='CenterScreen'
         Background='~BG~' Foreground='~FG~' FontFamily='Thmanyah Sans, Segoe UI' FontSize='13' UseLayoutRounding='True' TextOptions.TextFormattingMode='Ideal'>
   <Window.Resources>
     <SolidColorBrush x:Key='Muted' Color='~MUTED~'/>
@@ -166,7 +166,7 @@ partial class MainWin {
   </Window.Resources>
 
   <Grid Margin='32,24,32,24'>
-    <Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>
 
     <DockPanel Grid.Row='0' Margin='0,0,0,24'>
       <Border DockPanel.Dock='Right' VerticalAlignment='Center' Background='~OKBG~' BorderBrush='#334ADE80' BorderThickness='1' CornerRadius='14' Padding='12,5'>
@@ -182,7 +182,8 @@ partial class MainWin {
       </StackPanel>
     </DockPanel>
 
-    <Grid Grid.Row='1'>
+    <ScrollViewer Grid.Row='1' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' Focusable='False'>
+    <Grid>
       <Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='16'/><ColumnDefinition Width='*'/></Grid.ColumnDefinitions>
       <StackPanel Grid.Column='0'>
         <Border Style='{StaticResource Card}'>
@@ -305,6 +306,7 @@ partial class MainWin {
         </Border>
       </StackPanel>
     </Grid>
+    </ScrollViewer>
 
     <DockPanel Grid.Row='2' Margin='0,24,0,0'>
       <Button x:Name='CloseBtn' DockPanel.Dock='Right' Style='{StaticResource Btn}' Content='@btn.close@'/>

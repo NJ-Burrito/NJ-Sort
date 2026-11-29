@@ -246,8 +246,15 @@ partial class MainWin {
         Core.QuittingForTest(); win.Close();
     }
 
+    bool placed;
     public void ShowUp() {
         Refresh();
+        if (!win.IsVisible && !placed) {   // first open: fit the screen so the title bar and its buttons are never above the top edge
+            var wa = W.SystemParameters.WorkArea; win.MaxHeight = wa.Height;
+            win.Show(); placed = true;
+            win.SizeToContent = W.SizeToContent.Manual; win.MaxHeight = double.PositiveInfinity;   // from here on the user sizes it
+            if (win.Top < wa.Top) win.Top = wa.Top;
+        }
         if (!win.IsVisible) win.Show();
         if (win.WindowState == W.WindowState.Minimized) win.WindowState = W.WindowState.Normal;
         win.Activate(); win.Topmost = true; win.Topmost = false;
