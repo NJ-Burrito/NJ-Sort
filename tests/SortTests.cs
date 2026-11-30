@@ -5,10 +5,13 @@ using System.Linq;
 
 static class SortTests {
     static int Main() {
-        string home = Path.Combine(Path.GetTempPath(), "NJ-Sort-tests-" + Guid.NewGuid().ToString("N"));
-        Environment.SetEnvironmentVariable("NJSORT_HOME", home);
+        string home = Environment.GetEnvironmentVariable("NJSORT_HOME");
+        if (string.IsNullOrEmpty(home)) {
+            Console.Error.WriteLine("Run tests\\run.cmd to configure isolated storage.");
+            return 1;
+        }
         try {
-            // App.Dir is initialized on first use; never access the user's data.
+            // The launcher sets NJSORT_HOME before the process starts.
             Equal(home, App.Dir, "isolated home");
             RoundTrip();
             EmptySort();
@@ -18,8 +21,6 @@ static class SortTests {
         } catch (Exception e) {
             Console.Error.WriteLine(e);
             return 1;
-        } finally {
-            if (Directory.Exists(home)) Directory.Delete(home, true);
         }
     }
 
