@@ -95,7 +95,7 @@ partial class MainWin {
         }
         if (Tx.Ar) N<WC.TextBlock>("VolLabel").Width = 96;   // "مستوى الصوت" is longer than "Volume"
         try { new Signature(N<WC.Image>("Sig")); } catch (Exception e) { App.Log("signature: " + e.Message); }   // a missing signature must never stop the window
-        BuildHotkeyRows(); BuildLangRow();
+        BuildHotkeyRows(); BuildLangRow(); WireUpdate();
 
         W.RoutedEventHandler opt = delegate {
             if (loading) return;

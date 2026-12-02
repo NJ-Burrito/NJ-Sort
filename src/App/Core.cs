@@ -61,9 +61,9 @@ static partial class Core {
         watch.Tick += delegate { Safe(Watchdog); };
         watch.Start();
 
-        showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "NJSort.Show");
+        showEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "NJSort.Show" + App.Ns);
         ThreadPool.RegisterWaitForSingleObject(showEvt, delegate { W.Application.Current.Dispatcher.BeginInvoke(new Action(OpenWindow)); }, null, -1, false);
-        quitEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "NJSort.Quit");   // a newer copy is being installed
+        quitEvt = new EventWaitHandle(false, EventResetMode.AutoReset, "NJSort.Quit" + App.Ns);   // a newer copy is being installed
         ThreadPool.RegisterWaitForSingleObject(quitEvt, delegate { W.Application.Current.Dispatcher.BeginInvoke(new Action(Quit)); }, null, -1, true);
 
         App.Log("NJ-Sort " + App.Version + " started" + (showWindow ? "" : " in the hidden icons") + ", " + Store.All.Count + " sorts, active: " + (Active == null ? "none" : Active.Title));

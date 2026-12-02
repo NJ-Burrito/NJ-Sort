@@ -310,9 +310,10 @@ partial class MainWin {
 
     <DockPanel Grid.Row='2' Margin='0,24,0,0'>
       <Button x:Name='CloseBtn' DockPanel.Dock='Right' Style='{StaticResource Btn}' Content='@btn.close@'/>
+      <Button x:Name='UpdateBtn' DockPanel.Dock='Right' Style='{StaticResource Ghost}' Margin='0,0,12,0' Content='@btn.update@' ToolTip='@tip.update@'/>
       <TextBlock x:Name='Ver' DockPanel.Dock='Right' Foreground='~DIM~' FontSize='12' VerticalAlignment='Center' Margin='0,0,16,0'/>
       <Button x:Name='QuitBtn' Style='{StaticResource Danger}' Content='@btn.quit@' HorizontalAlignment='Left' ToolTip='@tip.quit@'/>
-      <Image x:Name='Sig' Width='220' Margin='0,-26' HorizontalAlignment='Center' VerticalAlignment='Center' FlowDirection='LeftToRight' Cursor='Hand' RenderOptions.BitmapScalingMode='HighQuality' AutomationProperties.Name='Nader Alzghoul'/>
+      <Image x:Name='Sig' MaxWidth='220' Margin='0,-26' HorizontalAlignment='Center' VerticalAlignment='Center' FlowDirection='LeftToRight' Cursor='Hand' RenderOptions.BitmapScalingMode='HighQuality' AutomationProperties.Name='Nader Alzghoul'/>
     </DockPanel>
   </Grid>
 </Window>";

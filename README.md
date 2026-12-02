@@ -24,6 +24,10 @@ Windows forgets where your desktop icons were. After an update, a crash, a scree
 
 <p align="center"><img src="docs/toast-sort.png" width="500" alt="The toast after a rearrange: 22 in their saved place, 2 more sorted by name after them"></p>
 
+## What is new in 1.2.1
+
+- **An update button:** **Check for updates** sits in the window's footer, next to the version. It asks GitHub for the latest release and says "You are up to date", or turns into **Update to X**. Pressing that downloads `NJ-Sort.exe`, checks its SHA-256 against the digest GitHub publishes for the file, swaps it in and restarts NJ-Sort. If anything fails (no internet, GitHub's rate limit, a checksum that does not match) it says so in plain words and leaves the version you have untouched. The old file is renamed `NJ-Sort.old.exe` for the swap and removed at the next start.
+
 ## What is new in 1.2
 
 - **The author's signature:** in the window's footer, written stroke by stroke when you point at it and flourished when you click. It stays still when Windows animations or the **Animate** switch are off. It is drawn in the window's own colours.
@@ -116,10 +120,10 @@ Windows with .NET Framework 4.x; no SDK, no NuGet.
 
 ```
 build.cmd                     REM -> dist\NJ-Sort.exe (C# 5, csc.exe from the Framework, WPF + WinForms)
-dist\NJ-Sort.exe --selftest   REM loads and lays out both windows off-screen; exit 0 = OK
+dist\NJ-Sort.exe --selftest   REM string table, the updater's version compare and checksum check, and both windows laid out off-screen; exit 0 = OK
 ```
 
-Switches of `NJ-Sort.exe`: `--tray` (start in the hidden icons, which Start with Windows uses), `list` (print the desktop items), `--selftest`, `--render <folder>` (draw the README images from sample data), `--render-motion <folder>` (draw the icon glide on a fake desktop, off screen) and `--strings <file>` (export the English and Arabic text as a table). `NJSORT_LANG=ar|en` picks the language of a render.
+Switches of `NJ-Sort.exe`: `--tray` (start in the hidden icons, which Start with Windows uses), `list` (print the desktop items), `--selftest`, `--render <folder>` (draw the README images from sample data), `--render-motion <folder>` (draw the icon glide on a fake desktop, off screen) and `--strings <file>` (export the English and Arabic text as a table). `NJSORT_LANG=ar|en` picks the language of a render. `NJSORT_HOME` gives a copy its own data folder and its own one-instance lock, so it can run beside an installed NJ-Sort; `NJSORT_RELEASE_URL` replaces the GitHub release address the update button reads (for trying the update paths against a local stand-in).
 
 | Path | Role |
 |---|---|
