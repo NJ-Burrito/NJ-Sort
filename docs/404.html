@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | NJ-Sort</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e1027">
+<link rel="icon" type="image/png" href="https://nj-burrito.github.io/NJ-Sort/logo.png">
+<style>
+/* Same tokens as site.css (dark indigo, amber for the one thing that matters). No font file: the site's own stack. */
+:root { --bg:#0e1027; --bg-2:#171a3b; --line:#262a5a; --text:#eceeff; --muted:#a3a8d4; --accent:#ffb02e; --ink:#181a3a; --ease:cubic-bezier(.16,1,.3,1); }
+@media (prefers-color-scheme: light) { :root { --bg:#f5f5fc; --bg-2:#fff; --line:#dedff0; --text:#14163a; --muted:#4f5380; --accent:#8a5200; --ink:#fff; } }
+* { box-sizing:border-box; margin:0; }
+body { min-height:100dvh; display:flex; flex-direction:column; justify-content:flex-end; background:var(--bg); color:var(--text);
+  font:16px/1.6 "Thmanyah Sans","Segoe UI Variable","Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow:hidden; }
+:focus-visible { outline:2px solid #ffb02e; outline-offset:3px; border-radius:6px; }
+@media (prefers-color-scheme: light) { :focus-visible { outline-color:#8a5200; } }
+
+/* the desktop: icons run down each column, like Windows lays them out */
+#desk { position:fixed; inset:0; padding:20px; display:grid; grid-auto-flow:column; grid-template-rows:repeat(auto-fill,104px); grid-auto-columns:92px; justify-content:start; align-content:start; pointer-events:none; }
+.ic { display:grid; justify-items:center; align-content:start; gap:6px; padding-top:6px; font-size:12px; line-height:1.25; text-align:center; color:var(--muted); opacity:.32; }
+.ic svg { width:44px; height:44px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; }
+.ic span { max-width:84px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ic.hole { opacity:1; grid-row:2; grid-column:3; border:2px dashed var(--accent); border-radius:12px; color:var(--accent); align-content:end; padding:0 2px 6px; }
+.ic.hole span { opacity:.85; }
+.go .ic { animation:settle .5s var(--ease) both; animation-delay:calc(min(var(--i), 90) * 8ms); }
+.go .ic.hole { animation:none; }
+@keyframes settle { from { opacity:0; transform:translate(10px,-8px); } }
+
+/* the message sits where Windows puts its notices: the bottom corner, above the taskbar */
+main { position:relative; margin:0 24px 28px; max-width:30rem; align-self:flex-end; padding:24px 26px 26px; background:var(--bg-2); border:1px solid var(--line); border-radius:14px; box-shadow:0 30px 60px -24px rgba(0,0,0,.55); }
+[dir="rtl"] main { align-self:flex-start; }
+h1 { font-size:clamp(28px,5vw,38px); line-height:1.1; letter-spacing:-.03em; font-weight:800; }
+[lang="ar"] h1 { letter-spacing:0; line-height:1.3; }
+p { margin-top:10px; color:var(--muted); text-wrap:pretty; }
+code { display:inline-block; direction:ltr; unicode-bidi:isolate; max-width:100%; overflow-wrap:anywhere; font:600 .9em ui-monospace,"Cascadia Mono",Consolas,monospace; background:var(--bg); border:1px solid var(--line); color:var(--text); padding:2px 8px; border-radius:6px; }
+.p2 { margin-top:14px; }
+nav { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+nav a { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:12px; border:1px solid var(--line); color:var(--text); font-weight:600; text-decoration:none; transition:transform .2s var(--ease),background-color .2s; }
+nav a:active { transform:scale(.96); }
+nav a.pri { background:#ffb02e; border-color:#ffb02e; color:#181a3a; }
+@media (prefers-color-scheme: light) { nav a.pri { background:#8a5200; border-color:#8a5200; color:#fff; } }
+@media (hover:hover) { nav a:hover { background:var(--bg); } nav a.pri:hover { background:#ffb02e; } }
+[hidden] { display:none !important; }
+@media (max-width:560px) { main { margin:0 12px 16px; max-width:none; align-self:stretch; padding:20px; } #desk { padding:12px; } }
+@media (prefers-reduced-motion: reduce) { .go .ic { animation:none; } nav a { transition:none; } }
+</style>
+</head>
+<body>
+<div id="desk" aria-hidden="true"></div>
+<main id="main">
+  <div lang="en">
+    <h1>This spot is empty.</h1>
+    <p>Nothing was moved by NJ-Sort. The address just has nothing here.</p>
+    <p class="p2"><code class="path"></code></p>
+    <nav aria-label="Where to go">
+      <a class="pri" href="https://nj-burrito.github.io/NJ-Sort/">NJ-Sort home</a>
+      <a href="https://github.com/NJ-Burrito/NJ-Sort/releases/latest">Download the latest release</a>
+      <a href="https://github.com/NJ-Burrito/NJ-Sort">GitHub</a>
+      <a href="https://nj-burrito.github.io/NJ-Sort/ar/" hreflang="ar" lang="ar" dir="rtl">العربية</a>
+    </nav>
+  </div>
+  <div lang="ar" dir="rtl" hidden>
+    <h1>هذا المكان فارغ.</h1>
+    <p>لم يحرّك NJ-Sort شيئاً. العنوان ببساطة لا يحتوي على شيء هنا.</p>
+    <p class="p2"><code class="path"></code></p>
+    <nav aria-label="إلى أين تذهب">
+      <a class="pri" href="https://nj-burrito.github.io/NJ-Sort/ar/">الصفحة الرئيسية لـ NJ-Sort</a>
+      <a href="https://github.com/NJ-Burrito/NJ-Sort/releases/latest">تنزيل أحدث إصدار</a>
+      <a href="https://github.com/NJ-Burrito/NJ-Sort">GitHub</a>
+      <a href="https://nj-burrito.github.io/NJ-Sort/" hreflang="en" lang="en" dir="ltr">English</a>
+    </nav>
+  </div>
+</main>
+<script>
+(function () {
+  var h = document.documentElement, p = location.pathname, ar = /^\/NJ-Sort\/ar(\/|$)/i.test(p), shown = p;
+  try { shown = decodeURIComponent(p); } catch (e) { shown = p; } // malformed %-escape: show the raw path
+  if (ar) {
+    h.lang = "ar"; h.dir = "rtl"; document.title = "الصفحة غير موجودة | NJ-Sort";
+    document.querySelector('main > [lang="ar"]').hidden = false; document.querySelector('main > [lang="en"]').hidden = true;
+  }
+  document.querySelectorAll(".path").forEach(function (c) { c.textContent = shown; });
+
+  // the desktop: icons in a Windows-like column order; one cell stays a dashed outline
+  var NS = "http://www.w3.org/2000/svg",
+      D = {
+        folder: "M5 13a3 3 0 0 1 3-3h9l4 5h19a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z",
+        doc: "M12 5h15l9 9v26a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM27 5v9h9M16 24h16M16 30h16",
+        img: "M7 9h34a2 2 0 0 1 2 2v26a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 33l10-10 8 8 6-6 14 12M32 18a2 2 0 1 0 .01 0",
+        app: "M8 8h14v14H8zM26 8h14v14H26zM8 26h14v14H8zM26 26h14v14H26z",
+        bin: "M10 12h28M18 12V8h12v4M13 12l2 28h18l2-28M20 19v14M28 19v14"
+      },
+      names = ar
+        ? { bin: ["سلة المحذوفات"], folder: ["المشاريع","فواتير","أسبوع العمل","تنزيلات","عقود","مسودات"], doc: ["ملاحظات.txt","قائمة.xlsx","عقد.pdf","سيرة.docx","ميزانية.xlsx"], img: ["لقطة شاشة (4)","صورة-12","شعار.png","خلفية.jpg"], app: ["Chrome","Terminal","Notepad","Spotify"] }
+        : { bin: ["Recycle Bin"], folder: ["Projects","Invoices","Work week","Downloads","Contracts","Drafts"], doc: ["notes.txt","budget.xlsx","contract.pdf","resume.docx","todo.md"], img: ["Screenshot (4)","IMG_0412","logo.png","wallpaper.jpg"], app: ["Chrome","Terminal","Notepad","Spotify"] },
+      order = ["folder","doc","img","folder","app","doc","folder","img","doc","app"],
+      desk = document.getElementById("desk"), n = 220;
+  function icon(i, hole) {
+    var e = document.createElement("div"), l = document.createElement("span"), kind = i ? order[i % order.length] : "bin", list = names[kind], k = [kind, list[(i * 7) % list.length]];
+    e.className = "ic" + (hole ? " hole" : ""); e.style.setProperty("--i", i);
+    if (hole) { l.textContent = shown.replace(/\/+$/, "").split("/").pop() || "/"; }
+    else {
+      var s = document.createElementNS(NS, "svg"), a = document.createElementNS(NS, "path");
+      s.setAttribute("viewBox", "0 0 48 48"); a.setAttribute("d", D[k[0]]); s.appendChild(a); e.appendChild(s); l.textContent = k[1];
+    }
+    e.appendChild(l); return e;
+  }
+  for (var i = 0; i < n; i++) desk.appendChild(icon(i, false));
+  desk.appendChild(icon(n, true));
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("go");
+})();
+</script>
+</body>
+</html>
