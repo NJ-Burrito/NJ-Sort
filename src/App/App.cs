@@ -36,11 +36,11 @@ using D = System.Drawing;
 [assembly: AssemblyCompany("NJ-Burrito")]
 [assembly: AssemblyDescription("Keeps your desktop icons in the sort you saved.")]
 [assembly: AssemblyCopyright("MIT licence, Nader Alzghoul (NJ-Burrito)")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.2.1.0")]
+[assembly: AssemblyFileVersion("1.2.1.0")]
 
 static class App {
-    public const string Version = "1.2.0";
+    public const string Version = "1.2.1";
     // where NJ-Sort lives and keeps its data: NJSORT_HOME when set, else %LOCALAPPDATA%\NJ-Sort
     public static readonly string Dir = HomeDir();
     static string HomeDir() {
@@ -48,6 +48,15 @@ static class App {
         string d = !string.IsNullOrWhiteSpace(env) ? env.Trim() : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NJ-Sort");
         try { Directory.CreateDirectory(d); } catch { }
         return d;
+    }
+    // Windows' one-instance lock and wake-up events are machine-wide; a copy run with its own NJSORT_HOME (tests, a second profile) gets its own names
+    // so it never meets, wakes or asks to quit the NJ-Sort that is really installed. Without NJSORT_HOME the names are the old ones.
+    public static readonly string Ns = LockNs();
+    static string LockNs() {
+        string env = Environment.GetEnvironmentVariable("NJSORT_HOME");
+        if (string.IsNullOrWhiteSpace(env)) return "";
+        using (var h = System.Security.Cryptography.SHA256.Create())
+            return "." + BitConverter.ToString(h.ComputeHash(Encoding.UTF8.GetBytes(Path.GetFullPath(env.Trim()).ToLowerInvariant()))).Replace("-", "").Substring(0, 12);
     }
     public static string HomeExe { get { return Path.Combine(Dir, "NJ-Sort.exe"); } }
     static string LogFile { get { return Path.Combine(Dir, "nj-sort.log"); } }
@@ -78,7 +87,7 @@ static class App {
         if (a == "--selftest") {   // gate: both windows parse, bind and lay out; exit 0 or 1, nothing is moved
             try {
                 Core.Cfg = Settings.Load(); Store.Reload(); Desktop.Lv = Desktop.Find();
-                var faults = Tx.Check();   // the string table: both sides filled, placeholders match, Arabic clean, plural forms for 0..120
+                var faults = Tx.Check(); faults.AddRange(Updater.SelfTest());   // the string table: both sides filled, placeholders match, Arabic clean, plural forms for 0..120
                 if (faults.Count > 0) { File.WriteAllText(Path.Combine(Dir, "selftest.err"), string.Join(Environment.NewLine, faults)); return 1; }
                 foreach (bool ar in new[] { false, true }) {   // both windows and both toasts lay out in both languages
                     Tx.Ar = ar; Toast.win = null; var mw = new MainWin(); mw.Refresh(); mw.LayoutTest(); Toast.SelfTest();
@@ -99,11 +108,12 @@ static class App {
                 return 0;
             }
         }
-        bool first; var mutex = new Mutex(true, "NJSort.App", out first);
+        bool first; var mutex = new Mutex(true, "NJSort.App" + Ns, out first);
         if (!first) {   // already running: open its window
-            if (!tray) try { EventWaitHandle.OpenExisting("NJSort.Show").Set(); } catch { }
+            EventWaitHandle ev; if (!tray && EventWaitHandle.TryOpenExisting("NJSort.Show" + Ns, out ev)) { ev.Set(); ev.Dispose(); }
             return 0;
         }
+        Updater.CleanOld();   // an update leaves the previous exe aside as NJ-Sort.old.exe
         StopOldKeeper();
         Native.SetProcessDPIAware();
         F.Application.EnableVisualStyles();
@@ -119,10 +129,10 @@ static class App {
     static void Install(string me) {
         if (File.Exists(HomeExe) && SameFile(me, HomeExe)) return;
         bool running = false; Mutex m;
-        if (Mutex.TryOpenExisting("NJSort.App", out m)) { m.Dispose(); running = true; }
+        if (Mutex.TryOpenExisting("NJSort.App" + Ns, out m)) { m.Dispose(); running = true; }
         if (running) {
-            try { EventWaitHandle.OpenExisting("NJSort.Quit").Set(); } catch { }
-            for (int i = 0; i < 50; i++) { Thread.Sleep(100); if (!Mutex.TryOpenExisting("NJSort.App", out m)) break; m.Dispose(); }
+            EventWaitHandle ev; if (EventWaitHandle.TryOpenExisting("NJSort.Quit" + Ns, out ev)) { ev.Set(); ev.Dispose(); }
+            for (int i = 0; i < 50; i++) { Thread.Sleep(100); if (!Mutex.TryOpenExisting("NJSort.App" + Ns, out m)) break; m.Dispose(); }
         }
         File.Copy(me, HomeExe, true);
         Log("installed " + Version + " in " + Dir);
