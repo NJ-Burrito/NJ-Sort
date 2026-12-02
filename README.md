@@ -24,6 +24,11 @@ Windows forgets where your desktop icons were. After an update, a crash, a scree
 
 <p align="center"><img src="docs/toast-sort.png" width="500" alt="The toast after a rearrange: 22 in their saved place, 2 more sorted by name after them"></p>
 
+## What is new in 1.2
+
+- **The author's signature:** in the window's footer, written stroke by stroke when you point at it and flourished when you click. It stays still when Windows animations or the **Animate** switch are off. It is drawn in the window's own colours.
+- **The website** shows the same signature in its footer, in English and Arabic.
+
 ## What is new in 1.1
 
 - **New icon and logo:** a grid of icons with one amber tile snapping into its slot.
@@ -136,6 +141,11 @@ C# 5 on .NET Framework 4. WPF draws the window and the toast, and WinForms the t
 ## Licence
 
 MIT, see [LICENSE](LICENSE). Sounds: Mixkit Sound Effects Free License, see [sfx/CREDITS.md](sfx/CREDITS.md). Made by Nader Alzghoul (NJ-Burrito).
+
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
+  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a></p>
 
 ## More by NJ-Burrito
 

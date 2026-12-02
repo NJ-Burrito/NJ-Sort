@@ -36,11 +36,11 @@ using D = System.Drawing;
 [assembly: AssemblyCompany("NJ-Burrito")]
 [assembly: AssemblyDescription("Keeps your desktop icons in the sort you saved.")]
 [assembly: AssemblyCopyright("MIT licence, Nader Alzghoul (NJ-Burrito)")]
-[assembly: AssemblyVersion("1.1.1.0")]
-[assembly: AssemblyFileVersion("1.1.1.0")]
+[assembly: AssemblyVersion("1.2.0.0")]
+[assembly: AssemblyFileVersion("1.2.0.0")]
 
 static class App {
-    public const string Version = "1.1.1";
+    public const string Version = "1.2.0";
     // where NJ-Sort lives and keeps its data: NJSORT_HOME when set, else %LOCALAPPDATA%\NJ-Sort
     public static readonly string Dir = HomeDir();
     static string HomeDir() {

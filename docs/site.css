@@ -110,6 +110,7 @@ code { direction: ltr; unicode-bidi: isolate; font: 600 .9em ui-monospace, "Casc
 
 footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer nj-signature { color: var(--text); --nj-sig-glow: var(--accent); inline-size: min(100%, 13rem); }
 footer .seo { flex-basis: 100%; display: grid; gap: 8px; }
 footer h2 { font-size: 14px; letter-spacing: 0; font-weight: 700; color: var(--text); max-width: none; }
 footer ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
