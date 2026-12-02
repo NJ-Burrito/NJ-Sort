@@ -42,6 +42,7 @@ nav a:active { transform:scale(.96); }
 nav a.pri { background:#ffb02e; border-color:#ffb02e; color:#181a3a; }
 @media (prefers-color-scheme: light) { nav a.pri { background:#8a5200; border-color:#8a5200; color:#fff; } }
 @media (hover:hover) { nav a:hover { background:var(--bg); } nav a.pri:hover { background:#ffb02e; } }
+nj-signature { display:block; margin-top:18px; inline-size:min(100%,11rem); color:var(--text); --nj-sig-glow:var(--accent); }
 [hidden] { display:none !important; }
 @media (max-width:560px) { main { margin:0 12px 16px; max-width:none; align-self:stretch; padding:20px; } #desk { padding:12px; } }
 @media (prefers-reduced-motion: reduce) { .go .ic { animation:none; } nav a { transition:none; } }
@@ -72,7 +73,9 @@ nav a.pri { background:#ffb02e; border-color:#ffb02e; color:#181a3a; }
       <a href="https://nj-burrito.github.io/NJ-Sort/" hreflang="en" lang="en" dir="ltr">English</a>
     </nav>
   </div>
+  <nj-signature></nj-signature>
 </main>
+<script src="https://nj-burrito.github.io/NJ-Sort/nj-signature.js" defer></script>
 <script>
 (function () {
   var h = document.documentElement, p = location.pathname, ar = /^\/NJ-Sort\/ar(\/|$)/i.test(p), shown = p;
