@@ -85,6 +85,16 @@ To change a shortcut, click its box and press the new keys; Backspace removes it
 
 The whole app is in Arabic: the window, the toasts and the tray menu, mirrored right to left. Open the window and use **Language / اللغة**. Auto picks Arabic when Windows is set to Arabic.
 
+<p lang="ar" dir="rtl">يحفظ NJ-Sort ترتيب أيقونات سطح مكتب Windows ويعيدها إلى أماكنها حتى بعد إعادة تشغيل مستكشف الملفات، ويمكنك اختيار «العربية» من إعداد «اللغة».</p>
+
+<p lang="ar" dir="rtl">لتنزيل NJ-Sort من الإصدار الرسمي وتشغيله، انسخ هذا السطر إلى PowerShell:</p>
+
+```powershell
+irm https://github.com/NJ-Burrito/NJ-Sort/releases/latest/download/NJ-Sort.exe -OutFile NJ-Sort.exe; Start-Process .\NJ-Sort.exe
+```
+
+<p lang="ar" dir="rtl">البرنامج غير موقّع رقمياً، لذلك قد يعرض Windows SmartScreen تحذيراً عند التشغيل لأول مرة؛ بعد التأكد من أن الملف من الإصدار الرسمي، اختر «مزيد من المعلومات» ثم «تشغيل على أي حال» إذا كنت تريد المتابعة.</p>
+
 <p align="center"><img src="docs/window-ar.png" width="760" alt="The NJ-Sort window in Arabic, laid out right to left, with the same buttons, history and switches"></p>
 
 | English | العربية |
