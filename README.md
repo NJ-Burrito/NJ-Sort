@@ -2,6 +2,11 @@
 
 <p align="center"><a href="https://nj-burrito.github.io/NJ-Sort/"><img src="docs/hero.gif" width="560" alt="A demo desktop: File Explorer restarts, the icons scatter, then NJ-Sort puts them back in the saved sort and shows the Alt+S shortcut that saves it"></a></p>
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
+  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a></p>
+
 <h1 align="center">NJ-Sort</h1>
 
 <p align="center">Keeps your Windows desktop icons in the sort you saved, even after File Explorer restarts.</p>
@@ -145,11 +150,6 @@ C# 5 on .NET Framework 4. WPF draws the window and the toast, and WinForms the t
 ## Licence
 
 MIT, see [LICENSE](LICENSE). Sounds: Mixkit Sound Effects Free License, see [sfx/CREDITS.md](sfx/CREDITS.md). Made by Nader Alzghoul (NJ-Burrito).
-
-<p align="center"><a href="https://nj-burrito.github.io/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/signature/nj-signature-dark.gif">
-  <img src="docs/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
-</picture></a></p>
 
 ## More by NJ-Burrito
 
