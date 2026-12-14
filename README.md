@@ -13,6 +13,23 @@
 
 <p align="center"><a href="https://nj-burrito.github.io/NJ-Sort/">Website</a> · <a href="https://nj-burrito.github.io/NJ-Sort/ar/" lang="ar" dir="rtl">الموقع بالعربية</a> · <a href="https://github.com/NJ-Burrito/NJ-Sort/releases/latest">Download</a></p>
 
+<p align="center">
+  <a href="https://nj-burrito.github.io/NJ-Sort/"><img src="https://img.shields.io/badge/website-nj--burrito.github.io%2FNJ--Sort-ffb02e?labelColor=0e1027" alt="website: nj-burrito.github.io/NJ-Sort"></a>
+  <a href="https://github.com/NJ-Burrito/NJ-Sort/releases/latest"><img src="https://img.shields.io/github/v/release/NJ-Burrito/NJ-Sort?label=release&color=ffb02e&labelColor=0e1027" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffb02e?labelColor=0e1027" alt="license: MIT"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-ffb02e?labelColor=0e1027" alt="Windows: 10 | 11">
+</p>
+
+<details>
+<summary>🏷️ More badges</summary>
+
+<p align="center">
+  <a href="https://nj-burrito.github.io/NJ-Sort/ar/"><img src="https://img.shields.io/badge/Arabic%20%2B%20English-first--class-ffb02e?labelColor=0e1027" alt="Arabic + English: first-class"></a>
+  <a href="https://github.com/NJ-Burrito/NJ-Sort/stargazers"><img src="https://img.shields.io/github/stars/NJ-Burrito/NJ-Sort?style=social" alt="Stars"></a>
+</p>
+
+</details>
+
 **Install (PowerShell, one line):**
 
 ```powershell
