@@ -70,13 +70,7 @@ static class Planner {
         }
         taken.Remove(-1);
 
-        var kinds = Kinds();
-        flow.Sort((a, b) => {
-            int ka = Kind(kinds, cur[a].Name), kb = Kind(kinds, cur[b].Name);
-            if (ka != kb) return ka.CompareTo(kb);
-            int n = Native.StrCmpLogicalW(cur[a].Name, cur[b].Name);
-            return n != 0 ? n : cur[a].N.CompareTo(cur[b].N);
-        });
+        SortByName(flow, cur, Kinds());
         int cell = 0;
         foreach (int i in flow) {
             while (cell < g.Cells && taken.Contains(cell)) cell++;
@@ -88,6 +82,15 @@ static class Planner {
                 plan.Moves.Add(new Move { Index = i, FX = cur[i].X, FY = cur[i].Y, TX = tx[i], TY = ty[i] });
         plan.EX = tx; plan.EY = ty;
         return plan;
+    }
+
+    internal static void SortByName(List<int> flow, List<DIcon> cur, Dictionary<string, int> kinds) {
+        flow.Sort((a, b) => {
+            int ka = Kind(kinds, cur[a].Name), kb = Kind(kinds, cur[b].Name);
+            if (ka != kb) return ka.CompareTo(kb);
+            int n = Native.StrCmpLogicalW(cur[a].Name, cur[b].Name);
+            return n != 0 ? n : cur[a].N.CompareTo(cur[b].N);
+        });
     }
 
     // name -> 1 folder, 2 file; items found on neither desktop folder (Recycle Bin, This PC) are 0 and come first
