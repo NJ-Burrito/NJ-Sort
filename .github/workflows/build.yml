@@ -1,0 +1,28 @@
+name: Build NJ-Sort
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Build NJ-Sort
+        shell: cmd
+        run: build.cmd
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: NJ-Sort
+          path: dist/NJ-Sort.exe
+          if-no-files-found: error
