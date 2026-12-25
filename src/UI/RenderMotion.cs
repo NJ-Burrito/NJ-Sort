@@ -53,7 +53,7 @@ static class RenderMotion {
         }
         art.Effect = new WM.Effects.DropShadowEffect { BlurRadius = 8, ShadowDepth = 3, Opacity = 0.45, Color = WM.Colors.Black };
         g.Children.Add(art);
-        g.Children.Add(new WC.TextBlock { Text = Names[i % Names.Length], Foreground = WM.Brushes.White, FontFamily = new WM.FontFamily("Thmanyah Sans, Segoe UI"), FontSize = 12.5,
+        g.Children.Add(new WC.TextBlock { Text = Names[i % Names.Length], Foreground = WM.Brushes.White, FontFamily = NjFont.Wpf(), FontSize = 12.5,
             TextAlignment = W.TextAlignment.Center, TextTrimming = W.TextTrimming.CharacterEllipsis, MaxWidth = 88, HorizontalAlignment = W.HorizontalAlignment.Center,
             VerticalAlignment = W.VerticalAlignment.Top, Margin = new W.Thickness(0, 72, 0, 0),
             Effect = new WM.Effects.DropShadowEffect { BlurRadius = 3, ShadowDepth = 1, Opacity = 0.9, Color = WM.Colors.Black } });

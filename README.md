@@ -134,7 +134,7 @@ Icons do not jump. They move in a cascade in reading order of their destination,
 
 Everything is stored in `%LOCALAPPDATA%\NJ-Sort` (or the folder named in the `NJSORT_HOME` environment variable): `sorts\` (one file per sort), `settings.ini`, `undo.tsv` and `nj-sort.log`. To remove NJ-Sort, turn off Start with Windows, quit it, and delete that folder.
 
-**Font:** the window uses Thmanyah Sans when it is installed on the PC. It is not bundled, because its licence does not allow that; otherwise Segoe UI is used.
+**Font:** NJ Sans from [NJ-Font](https://nj-burrito.github.io/NJ-Font/) (SIL OFL, [licence](fonts/OFL-NJ-Font.txt)), built into the exe.
 
 ## Build from source
 
@@ -170,4 +170,4 @@ MIT, see [LICENSE](LICENSE). Sounds: Mixkit Sound Effects Free License, see [sfx
 
 ## More by NJ-Burrito
 
-[Portfolio](https://nj-burrito.github.io/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) · [Open Camera](https://nj-burrito.github.io/Open-Camera/) · [NJ-Font](https://nj-burrito.github.io/NJ-Font/)
+[Portfolio](https://nj-burrito.github.io/) · [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) · [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/) · [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) · [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) · [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) · [Story-Wrap](https://nj-burrito.github.io/story-wrap/) · [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) · [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) · [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) · [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/) · [NJ-Font](https://nj-burrito.github.io/NJ-Font/)

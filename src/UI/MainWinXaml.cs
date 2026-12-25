@@ -22,7 +22,7 @@ partial class MainWin {
     const string Xaml = @"
 <Window xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
         Title='NJ-Sort' Width='1040' MinWidth='880' MinHeight='480' SizeToContent='Height' ResizeMode='CanResize' WindowStartupLocation='CenterScreen'
-        Background='~BG~' Foreground='~FG~' FontFamily='Thmanyah Sans, Segoe UI' FontSize='13' UseLayoutRounding='True' TextOptions.TextFormattingMode='Ideal'>
+        Background='~BG~' Foreground='~FG~' FontFamily='~FONT~' FontSize='13' UseLayoutRounding='True' TextOptions.TextFormattingMode='Ideal'>
   <Window.Resources>
     <SolidColorBrush x:Key='Muted' Color='~MUTED~'/>
     <Style x:Key='Clear' TargetType='RepeatButton'>

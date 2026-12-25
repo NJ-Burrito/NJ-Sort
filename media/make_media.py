@@ -5,9 +5,7 @@ Stages: frames logos hero banner   (default: all)
 
 Frames come from the product's own off-screen renderers (dist\\NJ-Sort.exe --render-motion and --render), never a
 screen recording. The exe is always started with NJSORT_HOME pointing at a scratch folder, so it can never touch
-a real NJ-Sort setup. Work files go to NJSORT_MEDIA_WORK (default: media-work/ beside the repo). The Thmanyah font
-files are read from NJ_FONTS (a folder you are licensed to use) for the HTML templates only; no font file is copied
-into the repo.
+a real NJ-Sort setup. Work files go to NJSORT_MEDIA_WORK (default: media-work/ beside the repo). The HTML templates use NJ Sans from docs/fonts.
 """
 import os, subprocess, sys, shutil
 from pathlib import Path
@@ -18,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 TPL = ROOT / "media"
 WORK = Path(os.environ.get("NJSORT_MEDIA_WORK") or (ROOT.parent / "media-work"))
-FONTS = Path(os.environ.get("NJ_FONTS") or (ROOT / "fonts-not-in-repo"))   # set NJ_FONTS to your licensed Thmanyah folder
+FONTS = DOCS / "fonts"   # NJ Sans, the same file the site serves
 EXE = ROOT / "dist" / "NJ-Sort.exe"
 SRC_FPS = 60       # the renderer's frame rate for the motion (it caps at 60)
 OUT_FPS = 30

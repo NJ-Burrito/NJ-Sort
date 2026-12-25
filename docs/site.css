@@ -1,6 +1,7 @@
 /* NJ-Sort site. Dark indigo from the app's own logo, amber for the one moving thing.
-   Font: Thmanyah Sans when installed (never web-served: licence), else the system UI face.
+   Font: NJ Sans (NJ-Font, SIL OFL), self-hosted in fonts/.
    Shared by the English page and /ar/. Logical properties, so the same rules serve LTR and RTL. */
+@font-face { font-family: "NJ Sans"; font-weight: 200 900; font-display: swap; src: url("fonts/NJSans.woff2") format("woff2"); }
 :root {
   --band: #0e1027; --band-2: #171a3b; --band-line: #262a5a; --band-text: #eceeff; --band-muted: #a3a8d4;
   --bg: #0e1027; --bg-2: #171a3b; --line: #262a5a; --text: #eceeff; --muted: #a3a8d4;
@@ -12,7 +13,7 @@
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { background: var(--bg); color: var(--text); font: 16px/1.6 "Thmanyah Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--text); font: 16px/1.6 "NJ Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid #ffb02e; outline-offset: 3px; border-radius: 6px; }
 .skip { position: absolute; inset-inline-start: 16px; top: -60px; background: #ffb02e; color: #181a3a; padding: 10px 16px; border-radius: 10px; font-weight: 600; z-index: 20; text-decoration: none; }
 .skip:focus { top: 12px; }
@@ -97,7 +98,7 @@ h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02
 .keys > h3, .keys > p { grid-column: 1 / -1; }
 .keys > p { color: var(--muted); font-size: 15px; }
 .keys b { display: block; font-size: 15px; margin-bottom: 8px; }
-kbd { display: inline-block; direction: ltr; unicode-bidi: isolate; font: 600 13px/1 "Thmanyah Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; min-width: 28px; text-align: center; padding: 6px 9px; border-radius: 7px; border: 1px solid var(--line); border-bottom-width: 3px; background: var(--bg-2); color: var(--text); }
+kbd { display: inline-block; direction: ltr; unicode-bidi: isolate; font: 600 13px/1 "NJ Sans", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; min-width: 28px; text-align: center; padding: 6px 9px; border-radius: 7px; border: 1px solid var(--line); border-bottom-width: 3px; background: var(--bg-2); color: var(--text); }
 .keys kbd { background: var(--bg); }
 
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; border-top: 2px solid #ffb02e; }

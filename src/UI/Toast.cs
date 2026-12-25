@@ -39,8 +39,8 @@ static class Toast {
                 StrokeLineJoin='Round' StrokeDashArray='24 24' StrokeDashOffset='24' Width='42' Height='42'/>
         </Grid>
         <StackPanel Margin='16,0,0,0' VerticalAlignment='Center'>
-          <TextBlock x:Name='Title' FontFamily='Thmanyah Sans, Segoe UI' FontSize='16' FontWeight='Bold' Foreground='~FG~'/>
-          <TextBlock x:Name='Sub' FontFamily='Thmanyah Sans, Segoe UI' FontSize='13' Foreground='~MUTED~' Margin='0,2,0,0' MaxWidth='440' TextWrapping='Wrap'/>
+          <TextBlock x:Name='Title' FontFamily='~FONT~' FontSize='16' FontWeight='Bold' Foreground='~FG~'/>
+          <TextBlock x:Name='Sub' FontFamily='~FONT~' FontSize='13' Foreground='~MUTED~' Margin='0,2,0,0' MaxWidth='440' TextWrapping='Wrap'/>
         </StackPanel>
       </StackPanel>
     </Border>
