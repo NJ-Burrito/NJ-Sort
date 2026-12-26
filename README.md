@@ -46,6 +46,11 @@ Windows forgets where your desktop icons were. After an update, a crash, a scree
 
 <p align="center"><img src="docs/toast-sort.png" width="500" alt="The toast after a rearrange: 22 in their saved place, 2 more sorted by name after them"></p>
 
+## What is new in 1.2.3
+
+- **Arabic notifications are complete again:** 1.2.2 cut off the dots under a final «ي» and the vowel mark above the first line. The text now has the room it needs.
+- The pictures here and on the website are redrawn in NJ Sans.
+
 ## What is new in 1.2.2
 
 - **A new typeface:** the window and the toasts use NJ Sans from [NJ-Font](https://nj-burrito.github.io/NJ-Font/), built into the exe, so they look the same on every PC. The exe grows to about 3.2 MB.
